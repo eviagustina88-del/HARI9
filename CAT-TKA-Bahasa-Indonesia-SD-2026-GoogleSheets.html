@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAT TKA Bahasa Indonesia SD 2026</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --primary-light: #dbeafe;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* HEADER */
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 0.9rem;
+    }
+    .brand h1 { font-size: 1.1rem; font-weight: 700; }
+    .timer-box {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-box.urgent { background: #dc2626; border-color: #fca5a5; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.8} }
+
+    /* CONTAINER */
+    .container { max-width: 1120px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* LOGIN / START SCREEN */
+    .start-wrapper { max-width: 560px; margin: 20px auto; }
+    .start-header { text-align: center; margin-bottom: 24px; }
+    .start-header h2 { color: var(--primary); font-size: 1.6rem; margin-bottom: 6px; }
+    .start-header p { color: var(--muted); font-size: 0.95rem; }
+    .info-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0 24px;
+    }
+    .pill {
+      background: var(--primary-light); color: var(--primary);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; color: #1e293b; }
+    .form-group input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 0.95rem; transition: 0.2s;
+    }
+    .form-group input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border: none; border-radius: 8px; font-weight: 600;
+      font-size: 0.95rem; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-warning { background: var(--warning-bg); color: #92400e; border: 1.5px solid #fcd34d; }
+    .btn-block { width: 100%; padding: 13px; font-size: 1rem; }
+
+    /* EXAM LAYOUT */
+    .exam-grid { display: grid; grid-template-columns: 1fr 270px; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .exam-grid { grid-template-columns: 1fr; } }
+
+    .q-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; margin-bottom: 16px;
+    }
+    .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge-num { background: var(--primary); color: #fff; padding: 4px 12px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }
+    .badge-type { background: #e0e7ff; color: #3730a3; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+    .badge-comp { background: #f1f5f9; color: #334155; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; }
+
+    .stimulus-box {
+      background: #f8fafc; border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0; padding: 16px 18px; margin-bottom: 18px;
+      line-height: 1.65; font-size: 0.95rem; max-height: 360px; overflow-y: auto;
+      border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+    }
+    .stimulus-box h4 { color: var(--primary); margin-bottom: 8px; font-size: 1rem; }
+    .stimulus-box p { margin-bottom: 8px; }
+    .stimulus-box .source-note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; font-style: italic; }
+
+    .question-text { font-size: 1.03rem; font-weight: 600; line-height: 1.55; margin-bottom: 10px; color: #0f172a; }
+    .question-hint { font-size: 0.86rem; color: var(--primary); font-weight: 600; margin-bottom: 14px; }
+
+    /* OPTIONS */
+    .option-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 16px; border: 1.5px solid var(--border); border-radius: 10px;
+      cursor: pointer; transition: 0.15s; background: #fff;
+    }
+    .option-item:hover { border-color: var(--primary); background: #f8fafc; }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-light); }
+    .option-item input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+    .option-label { line-height: 1.5; font-size: 0.95rem; flex: 1; }
+
+    /* DIAGRAM CARDS FOR Q1 */
+    .diagram-card {
+      border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
+      background: #f0fdf4; width: 100%;
+    }
+    .diagram-title {
+      text-align: center; font-weight: 800; font-size: 0.85rem; color: #0f172a;
+      background: #fff; border: 1.5px solid #334155; border-radius: 4px;
+      padding: 3px 10px; width: fit-content; margin: 0 auto 8px;
+    }
+    .diagram-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .diagram-col { background: #fff; border-radius: 6px; overflow: hidden; border: 1px solid #cbd5e1; text-align: center; }
+    .diagram-col-head { font-size: 0.75rem; font-weight: 700; padding: 4px; }
+    .h-pink { background: #fbcfe8; color: #831843; }
+    .h-blue { background: #bae6fd; color: #0c4a6e; }
+    .h-yellow { background: #fde68a; color: #78350f; }
+    .diagram-col-body { font-size: 0.85rem; padding: 8px 6px; font-weight: 600; }
+
+    /* CATEGORY TABLE */
+    .cat-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.93rem; }
+    .cat-table th, .cat-table td { border: 1px solid var(--border); padding: 11px 12px; }
+    .cat-table th { background: #e0e7ff; color: #1e3a8a; text-align: center; font-weight: 700; }
+    .cat-table th:first-child { text-align: left; }
+    .cat-table td.center { text-align: center; width: 110px; }
+    .cat-table input[type="radio"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+    .cat-table tr:nth-child(even) { background: #f8fafc; }
+
+    .nav-actions {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #e2e8f0;
+    }
+
+    /* QUESTION PALETTE */
+    .palette-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; color: #1e293b; }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    .p-btn {
+      height: 38px; border-radius: 7px; border: 1.5px solid var(--border);
+      background: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.15s;
+    }
+    .p-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .p-btn.ragu { background: #f59e0b; color: #fff; border-color: #d97706; }
+    .p-btn.current { outline: 3px solid var(--primary); outline-offset: 1px; }
+    .legend { font-size: 0.78rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid #cbd5e1; }
+    .dot.ans { background: var(--success); border-color: var(--success); }
+    .dot.rag { background: #f59e0b; border-color: #d97706; }
+
+    /* RESULT SCREEN */
+    .score-hero {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
+      border-radius: var(--radius); padding: 28px; text-align: center; margin-bottom: 24px;
+    }
+    .score-number { font-size: 3.4rem; font-weight: 800; line-height: 1.1; margin: 8px 0; }
+    .score-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 16px; }
+    .stat-box { background: rgba(255,255,255,0.16); padding: 10px 20px; border-radius: 10px; min-width: 120px; }
+    .stat-box strong { display: block; font-size: 1.25rem; }
+    .stat-box small { font-size: 0.8rem; opacity: 0.9; }
+
+    .student-summary {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; background: #f8fafc; padding: 16px; border-radius: 10px;
+      border: 1px solid #e2e8f0; margin-bottom: 24px; font-size: 0.92rem;
+    }
+
+    .review-card {
+      border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 16px; background: #fff;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .status-pill {
+      padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--success-bg); color: var(--success); }
+    .status-pill.no { background: var(--danger-bg); color: var(--danger); }
+    .pembahasan-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+      padding: 12px 14px; margin-top: 12px; font-size: 0.9rem; line-height: 1.55; color: #1e3a8a;
+    }
+    .hidden { display: none !important; }
+    footer { text-align: center; padding: 16px; font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">CAT TKA</div>
+      <div>
+        <h1>Bahasa Indonesia SD/MI 2026</h1>
+      </div>
+    </div>
+    <div id="timerBox" class="timer-box">
+      <span>⏱</span>
+      <span id="timerDisplay">60:00</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. HALAMAN AWAL (TANPA TOKEN) -->
+    <section id="startScreen" class="start-wrapper">
+      <div class="card">
+        <div class="start-header">
+          <h2>Ujian CAT TKA SD 2026</h2>
+          <p>Mata Pelajaran: Bahasa Indonesia</p>
+          <div class="info-pills">
+            <span class="pill">📝 30 Soal</span>
+            <span class="pill">⏱ 60 Menit</span>
+            <span class="pill">📊 Skor & Pembahasan</span>
+          </div>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" required placeholder="Masukkan nama lengkap peserta">
+          </div>
+          <div class="form-group">
+            <label for="tglLahir">Tanggal Lahir</label>
+            <input type="date" id="tglLahir" required>
+          </div>
+          <div class="form-group">
+            <label for="sekolah">Asal Sekolah</label>
+            <input type="text" id="sekolah" required placeholder="Contoh: SDN Gajah 1">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Mulai Ujian Sekarang →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN UJIAN -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-grid">
+        <div class="card">
+          <div class="q-header">
+            <div class="q-meta">
+              <span class="badge-num" id="qNumber">Soal 1 / 30</span>
+              <span class="badge-type" id="qType">Pilihan Ganda</span>
+            </div>
+            <span class="badge-comp" id="qComp">Pemahaman Tekstual</span>
+          </div>
+
+          <div class="stimulus-box" id="stimulusBox"></div>
+          <div class="question-text" id="questionText"></div>
+          <div class="question-hint" id="questionHint"></div>
+          <div id="answerArea"></div>
+
+          <div class="nav-actions">
+            <button type="button" id="prevBtn" class="btn btn-outline">← Sebelumnya</button>
+            <button type="button" id="raguBtn" class="btn btn-warning">⚑ Ragu-ragu</button>
+            <button type="button" id="nextBtn" class="btn btn-primary">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="palette-title">Navigasi Nomor Soal</div>
+          <div class="palette-grid" id="paletteGrid"></div>
+          <div class="legend">
+            <span><i class="dot ans"></i> Sudah dijawab</span>
+            <span><i class="dot rag"></i> Ragu-ragu</span>
+            <span><i class="dot"></i> Belum dijawab</span>
+          </div>
+          <button type="button" id="finishBtn" class="btn btn-success btn-block">✔ Selesai & Nilai</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN HASIL & PEMBAHASAN -->
+    <section id="resultScreen" class="hidden">
+      <div class="score-hero">
+        <p>Hasil Evaluasi CAT TKA Bahasa Indonesia SD 2026</p>
+        <div class="score-number" id="finalScore">0</div>
+        <p id="scorePredicate">Skala Nilai 0 - 100</p>
+        <div class="score-stats">
+          <div class="stat-box"><strong id="statBenar">0</strong><small>Benar</small></div>
+          <div class="stat-box"><strong id="statSalah">0</strong><small>Salah / Kosong</small></div>
+          <div class="stat-box"><strong id="statWaktu">00:00</strong><small>Waktu Terpakai</small></div>
+        </div>
+      </div>
+
+      <div class="student-summary" id="studentSummary"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <h3 style="color:var(--primary);">Kunci Jawaban & Pembahasan Lengkap</h3>
+        <button type="button" onclick="window.print()" class="btn btn-outline">🖨 Cetak Hasil</button>
+        <button type="button" onclick="location.reload()" class="btn btn-primary">↻ Ulangi Ujian</button>
+      </div>
+
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <footer>CAT TKA Bahasa Indonesia SD/MI 2026 &bull; Evaluasi Otomatis & Pembahasan Lengkap</footer>
+
+  <script>
+    // =========================================================================
+    // STIMULUS TEKS DARI PDF "SOAL TKA Bahasa Indonesia SD 2026.pdf"
+    // =========================================================================
+    const STIM = {
+      mangrove: `
+        <h4>Indahnya Hutan-Hutan Mangrove di Indonesia</h4>
+        <p>Hutan Mangrove di Kulon Progo, Yogyakarta adalah tempat yang menyuguhkan keindahan alam menyejukkan hati. Hutan ini terletak di dekat Pantai Congot, kawasan ini terbagi menjadi beberapa zona menarik seperti Pasir Mendit, Jembatan Api-Api, dan Pantai Kadilangu. Luasnya mencapai sekitar tiga kilometer persegi, dipenuhi pohon-pohon bakau dengan akar unik yang menjulur di atas air.</p>
+        <p>Begitu melangkah ke dalam area, pengunjung akan disambut oleh jembatan kayu dan suasana rindang yang membuat hati tenang. Banyak spot foto menarik seperti ayunan, gazebo, dan menara pandang. Tak heran jika tempat ini disebut sebagai "permata tersembunyi" di Kulon Progo.</p>
+        <p>Selain indah, hutan ini juga menjadi rumah bagi beragam satwa seperti burung kuntul, kepiting, udang, dan biawak kecil. Ada jalur kayu yang bisa dilewati sambil menikmati semilir angin pantai. Jika ingin lebih dekat dengan alam, pengunjung juga bisa naik perahu menyusuri rimbunnya hutan.</p>
+        <p>Hutan Mangrove Kulon Progo bukan hanya indah dipandang mata, tapi juga punya peran penting bagi lingkungan. Tempat ini ibarat "paru-paru kecil" pesisir yang menjaga alam tetap seimbang sekaligus menjadi lokasi belajar mencintai alam sejak dini.</p>
+      `,
+      bakwan: `
+        <h4>Bakwan, Gorengan Unik</h4>
+        <p>Bakwan merupakan makanan unik yang banyak disukai. Bakwan muncul karena pengaruh dari berbagai budaya, seperti Cina, Jepang, bahkan Eropa (Portugis).</p>
+        <p>Awalnya, bakwan terbuat dari daging dan tepung yang digoreng. Di Jepang, sayur yang digoreng tepung disebut "tempura". Makanan tersebut bisa jadi ikut mempengaruhi berkembangnya bakwan di Indonesia.</p>
+        <p>Kini, bakwan berisi aneka sayuran, seperti taoge, kol, dan wortel, yang dicampur dengan adonan tepung berbumbu rempah. Bisa juga ditambahkan isian udang, sosis, atau bakso.</p>
+        <p>Nama bakwan berbeda di tiap daerah. Jakarta, Yogyakarta, Manado, dan Lampung menyebutnya bakwan. Di banyak kota di Jawa Timur disebut ote-ote atau weci. Di Bandung disebut bala-bala. Sementara, di Semarang dan Pekalongan disebut badak.</p>
+      `,
+      sibiru: `
+        <h4>Si Biru Kesayangan</h4>
+        <p><em>Salma, Alvin, dan Siva sedang menikmati waktu istirahat.</em></p>
+        <p><strong>Salma:</strong> (memeluk botol minumnya) "Minum dulu, ah! Botolku ini hadiah dari Ibu waktu ulang tahun. Aku beri nama dia Si Biru."<br>
+        <strong>Alvin:</strong> "Hah? Botol aja dikasih nama? Aneh banget, Sal!"<br>
+        <strong>Siva:</strong> "Ih, botol minum Salma lucu banget. Kamu tiap hari bawa Si Biru, ya?"<br>
+        <strong>Salma:</strong> "Iya, dong. Si Biru sudah menemani aku setahun ini. Aku jadi nggak pernah beli minuman kemasan lagi!"<br>
+        <strong>Alvin:</strong> "Ah, ribet. Aku sih, tinggal beli aja. Kalau sudah habis tinggal buang." (mengejek Salma)<br>
+        <strong>Salma:</strong> "Vin, tahu, nggak? Plastik yang kamu buang itu bisa jadi sampah lingkungan bertahun-tahun. Bisa mencemari tanah dan air juga, lho."<br>
+        <strong>Siva:</strong> "Benar, Vin. Aku juga sekarang bawa botol. Nih, gambar dinosaurus!"<br>
+        <strong>Salma:</strong> "Kita nggak bisa terus tutup mata soal sampah plastik. Kita harus peduli. Mulai dari hal kecil, seperti bawa botol sendiri."<br>
+        <strong>Alvin:</strong> "Hmm, kalau aku punya botol keren, mungkin aku jadi ingin bawa botol."<br>
+        <strong>Salma:</strong> "Benar sekali. Kita bantu cari botol yang cocok buat kamu, deh."<br>
+        <strong>Alvin:</strong> "Oke, setuju! Aku mau botol warna oranye, biar beda dari yang lain!"<br>
+        <strong>Siva:</strong> "Siap, nanti kita cari bersama, ya!"</p>
+      `,
+      meteor: `
+        <h4>Buku Harianku: Hujan Meteor</h4>
+        <p>Buku harianku,<br>
+        Ayah akan mengajakku melihat hujan meteor. Meteor adalah batu atau debu antar-planet. Ketika meteor jatuh ke bumi, meteor terbakar karena gesekan lapisan udara bumi. Itu sebabnya, meteor terlihat seperti bintang jatuh atau bintang berpindah.</p>
+        <p>Aku berdoa supaya hari itu tidak hujan. Meteor tampak lebih jelas jika langit cerah. Jika aku beruntung, aku dapat melihat belasan meteor per jam.</p>
+        <p>Awalnya aku khawatir kalau bintang jatuh dapat menimpaku. Untunglah, ayah sudah menenangkanku. Hujan meteor tidak berbahaya, kok. Jangan takut, meteor ini akan habis terbakar di langit.</p>
+        <p>Duh, rasanya tidak sabar. Aku senang sekali menghabiskan waktu dengan ayah!</p>
+      `,
+      giga: `
+        <h4>Giga si Segitiga</h4>
+        <p>Giga si Segitiga mempunyai banyak ide. Dia senang menirukan bentuk. Dia sering mengajak teman-temannya bermain bersama.</p>
+        <p>Banyak bentuk yang bisa ditiru. Bentuk dan sudut yang sama membuat mereka selalu serasi. Contohnya pohon cemara, gunung, atap rumah, bendera, dan kipas angin.</p>
+        <p>Giga juga suka bermain dengan Pasukan Kotak. Banyak bentuk yang bisa ditirukan, seperti roket, ikan, dan menara.</p>
+        <p>Saat bermain dengan Heksagonal, dia menirukan bentuk bunga. Bentuk mereka memang berbeda. Namun, mereka memiliki sudut-sudut yang pas.</p>
+        <p>Giga sedih Lingkaran tak mau bermain dengannya. Lingkaran takut pada sudut-sudut tajam milik Giga. Padahal, Giga bisa berhati-hati. Giga juga sudah membayangkan bentuk-bentuk yang bisa dibuat.</p>
+      `,
+      kemaro: `
+        <h4>Perayaan Cap Go Meh di Pulau Kemaro</h4>
+        <p><em>Oleh: Ayyubie Cantika Yuranda</em></p>
+        <p>Adit dan Danu senang sekali hari ini karena Ibu dan Ayah akan mengajak mereka pergi melihat perayaan Cap Go Meh di Pulau Kemaro. Masyarakat Tionghoa di Kota Palembang merayakan Cap Go Meh, dan orangtuanya ingin mengenalkan perayaan tersebut kepada mereka.</p>
+        <p>Ini adalah kedua kalinya Adit dan Danu pergi ke Pulau Kemaro. Waktu itu, mereka naik kapal dari bawah jembatan Musi. Kali ini, mereka akan menyeberangi sungai Musi dengan berjalan kaki di atas jembatan ponton, yang dipasang khusus saat perayaan Imlek setiap tahunnya. Mereka berangkat setelah makan malam.</p>
+        <p>Malam itu, banyak orang berjalan kaki melewati jembatan ponton ke Pulau Kemaro. Semua orang memakai baju merah, termasuk keluarga Adit dan Danu. Di Pulau Kemaro, mereka menyaksikan pertunjukkan barongsai dan penerbangan lampion. Acaranya sangat meriah. Adit dan Danu senang bisa mengenal kebudayaan Tionghoa melalui perayaan Cap Go Meh.</p>
+        <p>Namun, ketika mereka tiba di Pulau Kemaro, mereka kecewa karena hujan deras turun. Pertunjukkan barongsai dan penerbangan lampion harus dibatalkan. Adit dan Danu merasa sedih karena tidak bisa melihat semua acara yang telah mereka nantikan. Meskipun begitu, mereka tetap berusaha menikmati perayaan Cap Go Meh dengan berkeliling pulau dan mencoba makanan khas Imlek. Mereka belajar bahwa tidak semua hal bisa berjalan sesuai rencana, dan yang terpenting adalah tetap bersyukur dan menjalani dengan baik apa yang ada.</p>
+      `,
+      kota: `
+        <h4>Kota Berkelanjutan</h4>
+        <p>Perubahan iklim, bencana alam, dan kesehatan manusia adalah masalah serius. Untuk mengatasinya, pemerintah berupaya membangun kota berkelanjutan. Kita perlu tahu ciri-ciri kota yang nyaman dan sehat.</p>
+        <p>Kota berkelanjutan memiliki transportasi publik ramah lingkungan dan murah. Bus dan kereta tidak mencemari udara serta terjangkau. Kendaraan pribadi juga harus ramah lingkungan, seperti mobil listrik. Kota ini menyediakan jalur khusus untuk pejalan kaki dan pesepeda.</p>
+        <p>Listrik di kota berkelanjutan berasal dari tenaga surya. Gedung-gedung dirancang hemat energi dan ramah lingkungan. Penggunaan air pun dilakukan secara bijak dan efisien. Fasilitas publik mudah diakses oleh semua orang. Taman, perpustakaan, dan rumah sakit tersedia di berbagai lokasi. Kota juga memiliki ruang terbuka hijau yang nyaman dan asri.</p>
+        <p>Kota berkelanjutan memperhatikan produksi makanan ramah lingkungan. Pengelolaan sampah dilakukan dengan baik, termasuk daur ulang sampah. Dengan semua ciri-ciri ini, kota menjadi sehat, nyaman, dan ramah lingkungan. Mari jaga kota kita agar tetap berkelanjutan!</p>
+        <p class="source-note">(Ilustrasi teks pada soal asli: memperlihatkan jalan raya dengan zebra cross, gedung-gedung tinggi, dan beberapa pohon di trotoar tanpa tampak kendaraan listrik atau taman lapangan luas).</p>
+      `,
+      ruwatan: `
+        <h4>Tradisi Ruwatan Rara</h4>
+        <p>"Pokoknya Rara mau hp sebelum ruwatan!" Rengek Rara.<br>
+        "Maaf, Nak! Ibu belum bisa membelikannya!" Terang Ibu.<br>
+        "Jadi Rara tidak bisa ikut tradisi ruwatan?" tanyanya kesal. Ibu sedih mendengar pertanyaan Rara. Ayah yang tidak sengaja lewat, ikut mendengar.<br>
+        "Rara! Kamu minta hp?" Tanya Ayah. "Iya!" Jawabnya.<br>
+        "Kata ketua adat, Rara boleh minta satu permintaan ke ayah ibu." Terang Rara. "Trus, permintaan Rara itu harus dipenuhi, baru Rara bisa ikut ruwatan, Yah!" Lanjut Rara.<br>
+        Ayah mengangguk, dan perlahan menjelaskan keadaan mereka. Ibunya seorang pedagang kecil dan ayah hanya penjaga vila. Jadi cukup berat untuk membelikan hp. Rara sadar, dirinya tidak kaya dan meminta maaf ke Ayah dan Ibu. Akhirnya Rara hanya meminta dibelikan buku cerita di pasar.</p>
+        <p>Tibalah hari Ruwatan, saat rambut Rara akan dipotong. Rara sudah bersiap dengan baju adat. "Wuah, bagus bajunya!" Kata Rara takjup.<br>
+        "Ayo, Nak! Kamu harus segera bergabung dengan teman lainnya!" Perintah Ibu.<br>
+        Ibu menjelaskan kalau Rara akan dibawa ke tempat ritual ruwatan. Di sana Ketua adat akan memotong rambut gimbal Rara. "Setelah rambut Rara dipotong, Rara ngapain, Bu?"<br>
+        "Penyerahan permintaan dan larung rambut!" Jawab Ibu. "Ibu dan ayah akan memberikan barang yang kamu minta kemarin."<br>
+        "Asik! Terima kasih, Bu!" ucap Rara. "Tapi kamu harus tetap ikut acara larung rambut, ya, di sungai dekat desa!" "Baik, Ibu!" Sambil memberikan jempol.</p>
+        <p class="source-note">Daftar istilah: HP = Handphone/ponsel/telepon genggam. Tradisi Ruwatan adalah tradisi mencukur rambut anak gimbal untuk melepaskan seseorang dari keburukan.</p>
+      `,
+      arul: `
+        <h4>Belajar Bersama</h4>
+        <p>Nilai Arul selalu bagus sejak dulu. Padahal, dia tidak pernah belajar. Tapi, nilai Arul mulai menurun.<br>
+        Dewi: "Arul, belajar bareng, yuk! Bareng Reno dan Erni."<br>
+        Arul: "Enggak mau, ah! Aku malas."<br>
+        Dewi: "Ya, sudah. Aku belajar bareng dulu, ya."<br>
+        Arul: "Belajar saja sana. Paling nilainya lebih bagus aku. Mending aku main bola."</p>
+        <p>Arul kembali bermain. Dia mengambil sepatunya. Dia berlari ke lapangan sambil membawa bola. Dia menendang bola ke gawang yang kosong.<br>
+        40! Keesokan hari setelah ujian, Arul kaget saat melihat nilainya.<br>
+        Arul: "Kok nilaiku jelek banget?"<br>
+        Reno: "Emang apa yang kamu pelajari, Rul?"<br>
+        Arul: "Buat apa aku belajar? Nilaiku loh selalu bagus."<br>
+        Erni: "Ya, enggak bisa begitu, Arul. Pelajaran kita kan semakin susah."<br>
+        Dewi: "Iya, kita sudah harus rajin belajar."<br>
+        Arul: "Dulu aku tidak belajar. Nilaiku juga selalu bagus, 'kan?"<br>
+        Reno: "Iya. Itu 'kan dulu. Lihat nilaimu sekarang. Semakin lama semakin jelek, 'kan?"<br>
+        Arul hanya bisa memandangi nilainya.<br>
+        Dewi: "Kamu harus belajar kalau mau nilai bagus."<br>
+        Erni: "Iya. Berakit-rakit ke hulu, berenang-renang kemudian. Bersakit-sakit dahulu, bersenang-senang kemudian."<br>
+        Dewi: "Betul. Harus berusaha kalau mau berhasil."<br>
+        Arul: "Apa itu?"<br>
+        Reno: "Peribahasa, Rul. Ayo belajar bareng biar sama-sama tahu." Arul pun mengangguk.</p>
+      `,
+      yunus: `
+        <h4>Yunus dan Kamal</h4>
+        <p>Sudah bertahun-tahun Yunus bekerja sebagai nelayan. Setiap hari ia mengarungi laut dan melempar jala. Asal tidak badai, Yunus pasti melaut. Hal ini sangat berbeda dengan Kamal. Padahal keduanya sama-sama mencari hidup di laut. Tapi, Kamal sering bermalas-malasan.</p>
+        <p>Suatu hari, Kamal datang ke rumah Yunus. "Yunus, bolehkah aku minta ikan?" kata Kamal. "Lho, kamu tidak dapat ikan?" tanya Yunus. "Padahal lagi musim ikan, lho." "Ah, itu. Aku kemarin tidak melaut. Aku sibuk memperbaiki perahuku yang rusak."</p>
+        <p>Merasa kasihan, Yunus memberikan beberapa ikan. Yunus juga mengingatkan Kamal untuk segera melaut. Beberapa hari berlalu, Kamal masih belum melaut. Alasan Kamal seluas lautan. Tidak ada habisnya. Mulai dari ombak, perahu, sampai anak. Semuanya dijadikan alasan oleh Kamal. Yunus sampai kesal.</p>
+        <p>Saat Kamal datang untuk meminta ikan lagi. "Kamal, ayo melaut. Ikut aku kalau perahumu masih rusak," tegas Yunus. "Waduh, belum bisa," tolak Kamal. "Ikut saja. Aku kesal melihatmu bermalas-malasan setiap hari," kata Yunus. "Orang kampung juga malas denganmu. Setiap hari hanya tiduran, lalu meminta ikan pada tetangga."</p>
+        <p>Kamal hanya terdiam. Kamal memang sudah semakin susah meminta ikan. Dengan berat, Kamal melawan rasa malasnya. Ia ikut Yunus melaut. Setiap hari, Kamal ikut dengan Yunus. Sekarang Kamal sudah melaut setiap hari. Kamal bahkan melaut dengan perahunya sendiri.</p>
+      `,
+      lianne: `
+        <h4>Mama, Aku Bukan Dia</h4>
+        <p>Halo! Namaku Lianne. Aku suka sekali menggambar. Ini teman-temanku. Ada Albert, Giffari, dan Amber. Kami sedang bermain bersama.</p>
+        <p>Suatu hari, Albert memenangi lomba matematika. Sebagai temannya, aku sangat bangga kepadanya! Namun, saat aku pulang, Mama berkata, "Coba saja kamu pintar seperti Albert! Dia pintar matematika! Dia pasti rajin belajar!" Aku tidak boleh mengecewakan Mama. Aku harus bisa seperti Albert. Namun, hasil belajarku semalam suntuk tetap saja tidak berhasil.</p>
+        <p>Saat aku jalan bersama Mama, aku bertemu Giffari. Dia sedang bermain basket. Keren sekali. "Coba saja kamu pandai bermain basket seperti Giffari!" seru Mama. Aku berlatih basket. Susah sekali ternyata. Aku tidak bisa.</p>
+        <p>Saat pulang, aku melihat Amber sedang bernyanyi. Wah, merdu sekali! "Coba saja kamu pandai bernyanyi seperti Amber! Lihat! Bagus sekali, bukan?" seru Mama. Aku mencoba menyanyi, "Bukan begitu!!! Nada kamu salah!!!" teriak Amber.</p>
+        <p>Uuuh! Aku kesal sekali. Lebih baik aku menggambar saja. Sebaiknya, aku melatih kemampuan menggambarku di luar. Bertemu dengan orang-orang. Berkeliling tempat berbeda. Mencari ide menarik. Menyenangkan sekali!</p>
+        <p>Wah, ada lomba menggambar! Aku pun mengirimkan gambarku. Beberapa hari kemudian, tiba-tiba Mama memberitahuku. Katanya, aku menang lomba menggambar! Mama bangga sekali denganku. Mama sadar bahwa setiap anak memiliki kelebihan masing-masing. Aku senang akhirnya Mama menerima bakatku apa adanya.</p>
+      `
+    };
+
+    const diag = (lok, zona, satwa) => `
+      <div class="diagram-card">
+        <div class="diagram-title">HUTAN MANGROVE</div>
+        <div class="diagram-cols">
+          <div class="diagram-col"><div class="diagram-col-head h-pink">Lokasi</div><div class="diagram-col-body">${lok}</div></div>
+          <div class="diagram-col"><div class="diagram-col-head h-blue">Zona Menarik</div><div class="diagram-col-body">${zona}</div></div>
+          <div class="diagram-col"><div class="diagram-col-head h-yellow">Contoh Satwa</div><div class="diagram-col-body">${satwa}</div></div>
+        </div>
+      </div>`;
+
+    // =========================================================================
+    // 30 SOAL LENGKAP
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1, type: 'pg', comp: 'Pemahaman Tekstual', stim: STIM.mangrove,
+        q: 'Bagan manakah yang sesuai untuk menggambarkan hutan mangrove pada teks?',
+        options: [
+          diag('Kulon Progo', 'Ayunan', 'Kepiting'),
+          diag('Dekat Pantai Congot', 'Jembatan Api-Api', 'Udang'),
+          diag('Kulon Progo', 'Menara Pandang', 'Biawak'),
+          diag('Dekat Pantai Congot', 'Gazebo', 'Burung Kuntul')
+        ],
+        ans: 1,
+        exp: 'Dalam teks disebutkan lokasi dekat Pantai Congot, zona menarik (Pasir Mendit, Jembatan Api-Api, Pantai Kadilangu), dan contoh satwa (burung kuntul, kepiting, udang, biawak kecil). Ayunan, menara pandang, dan gazebo adalah spot foto, bukan zona menarik.'
+      },
+      {
+        id: 2, type: 'mcma', comp: 'Pemahaman Inferensial', stim: STIM.mangrove,
+        q: 'Apa maksud istilah "permata tersembunyi" dalam teks?',
+        options: [
+          'Letak yang tidak mudah dijangkau, tetapi ramai dikunjungi.',
+          'Tempat yang indah, tetapi belum dikenal banyak orang.',
+          'Lokasi yang jarang diketahui, tetapi memiliki banyak spot menarik.'
+        ],
+        ans: [1, 2],
+        exp: 'Ungkapan "permata tersembunyi" berarti tempat yang sangat indah/menarik namun masih jarang diketahui atau belum dikenal banyak orang.'
+      },
+      {
+        id: 3, type: 'kat', comp: 'Evaluasi dan Apresiasi', stim: STIM.mangrove,
+        q: 'Amara: "Menurutku, judul Indahnya Hutan-Hutan Mangrove di Indonesia kurang tepat. Teksnya hanya fokus membahas hutan mangrove di Kulon Progo, bukan seluruh Indonesia."<br>Bima: "Setuju. Kalau mau pakai judul itu, isi teks seharusnya membahas beberapa hutan mangrove di daerah lain juga. Bukan satu tempat saja."<br>Jena: "Tapi, judul itu menurutku masih cocok, kok. Soalnya, Hutan Kulon Progo juga bagian dari hutan-hutan mangrove di Indonesia. Jadi, tetap mewakili."<br><br>Pendapat siapa yang tepat dalam menggambarkan kesesuaian judul dengan isi teks tersebut?',
+        cols: ['Benar', 'Salah'],
+        rows: [
+          'Amara karena isi teks hanya fokus membahas Hutan Mangrove Kulon Progo.',
+          'Bima karena judul lebih cocok jika membahas beberapa hutan mangrove lain juga.',
+          'Jena karena Hutan Kulon Progo dapat mewakili seluruh hutan mangrove di Indonesia.'
+        ],
+        ans: [0, 0, 1],
+        exp: 'Pendapat Amara dan Bima benar karena judul terlalu luas dibanding isi teks yang hanya membahas Kulon Progo. Pendapat Jena salah karena satu lokasi saja belum mewakili seluruh hutan mangrove di Indonesia.'
+      },
+      {
+        id: 4, type: 'mcma', comp: 'Pemahaman Inferensial', stim: STIM.bakwan,
+        q: 'Mengapa bakwan dikatakan sebagai makanan yang unik?',
+        options: [
+          'Memiliki isi yang sama dengan makanan Jepang.',
+          'Perkembangannya dipengaruhi budaya negara lain.',
+          'Ditemukan di berbagai daerah dengan sebutan berbeda.'
+        ],
+        ans: [1, 2],
+        exp: 'Teks menjelaskan bakwan unik karena muncul dari pengaruh berbagai budaya (Cina, Jepang, Portugis) serta memiliki nama berbeda di tiap daerah (ote-ote, weci, bala-bala, badak).'
+      },
+      {
+        id: 5, type: 'kat', comp: 'Pemahaman Inferensial', stim: STIM.bakwan,
+        q: 'Apa perbedaan bakwan sebelum dan sesudah terpengaruh budaya Jepang?',
+        cols: ['Sebelum', 'Sesudah'],
+        rows: [
+          'Berisi aneka sayuran.',
+          'Isi hanya daging.',
+          'Isinya ditambahkan udang.'
+        ],
+        ans: [1, 0, 1],
+        exp: 'Awalnya (sebelum pengaruh Jepang/tempura), bakwan terbuat dari daging dan tepung. Kini (sesudah), bakwan berisi aneka sayuran dan dapat ditambahkan udang, sosis, atau bakso.'
+      },
+      {
+        id: 6, type: 'mcma', comp: 'Pemahaman Inferensial', stim: STIM.sibiru,
+        q: 'Nilai moral apa saja yang diperoleh dari cerita tersebut?',
+        options: [
+          'Bebas memilih gaya hidup.',
+          'Peduli lingkungan itu penting.',
+          'Hal kecil bisa jadi langkah baik.'
+        ],
+        ans: [1, 2],
+        exp: 'Salma mengajak Alvin peduli terhadap lingkungan dengan mulai dari hal kecil, yaitu membawa botol minum sendiri.'
+      },
+      {
+        id: 7, type: 'pg', comp: 'Pemahaman Inferensial', stim: STIM.sibiru,
+        q: 'Makna ungkapan <em>tutup mata</em> berdasarkan dialog yang diucapkan Salma dalam wacana tersebut adalah ....',
+        options: [
+          'mengabaikan masalah sampah di sekitar',
+          'melupakan berbagai isu lingkungan',
+          'menumpuk plastik-plastik sisa pakai',
+          'meningkatkan kasus pencemaran tanah'
+        ],
+        ans: 0,
+        exp: 'Ungkapan "tutup mata" berarti tidak mau peduli atau mengabaikan masalah sampah plastik di sekitar.'
+      },
+      {
+        id: 8, type: 'kat', comp: 'Evaluasi dan Apresiasi', stim: STIM.sibiru,
+        q: 'Rania telah membaca cerita Si Biru Kesayangan. Ia tersadar untuk memulai aksi peduli lingkungan seperti Alvin. Apa yang sebaiknya Rania lakukan untuk memulai aksinya berdasarkan cerita tersebut?',
+        cols: ['Sesuai', 'Tidak Sesuai'],
+        rows: [
+          'Menggunakan botol minum isi ulang setiap hari.',
+          'Membeli botol minum isi ulang untuk teman-temannya.',
+          'Mengajak teman-teman membatasi pembelian minuman kemasan.'
+        ],
+        ans: [0, 1, 0],
+        exp: 'Menggunakan botol isi ulang dan mengajak teman mengurangi minuman kemasan sesuai dengan cerita. Membelikan botol untuk teman-teman tidak perlu dilakukan.'
+      },
+      {
+        id: 9, type: 'pg', comp: 'Pemahaman Tekstual', stim: STIM.meteor,
+        q: 'Mengapa hujan meteor tidak berbahaya?',
+        options: [
+          'Meteor dapat berpindah.',
+          'Hanya muncul saat langit cerah.',
+          'Hanya muncul saat hujan.',
+          'Akan habis terbakar di langit.'
+        ],
+        ans: 3,
+        exp: 'Ayah menenangkan tokoh "Aku" bahwa hujan meteor tidak berbahaya karena meteor akan habis terbakar di langit.'
+      },
+      {
+        id: 10, type: 'mcma', comp: 'Pemahaman Inferensial', stim: STIM.meteor,
+        q: 'Berdasarkan cerita di atas, hal apa saja yang dapat membuat tokoh "Aku" senang?',
+        options: [
+          'Menonton hujan meteor dengan ayahnya.',
+          'Menulis buku harian sambil melihat meteor.',
+          'Langit cerah ketika menonton hujan meteor.'
+        ],
+        ans: [0, 2],
+        exp: 'Tokoh "Aku" senang menghabiskan waktu dengan ayah melihat hujan meteor, dan ia berdoa langit cerah agar meteor tampak jelas.'
+      },
+      {
+        id: 11, type: 'pg', comp: 'Pemahaman Tekstual', stim: STIM.giga,
+        q: 'Bentuk apa yang bisa ditiru Giga saat bermain dengan Heksagonal?',
+        options: ['Bunga.', 'Pohon cemara.', 'Gunung.', 'Atap rumah.'],
+        ans: 0,
+        exp: 'Teks menyatakan: "Saat bermain dengan Heksagonal, dia menirukan bentuk bunga."'
+      },
+      {
+        id: 12, type: 'mcma', comp: 'Pemahaman Tekstual', stim: STIM.giga,
+        q: 'Apa yang dibuat Giga saat bermain bersama pasukan kotak?',
+        options: ['Roket.', 'Menara.', 'Bendera.'],
+        ans: [0, 1],
+        exp: 'Saat bermain dengan Pasukan Kotak, bentuk yang ditirukan adalah roket, ikan, dan menara.'
+      },
+      {
+        id: 13, type: 'pg', comp: 'Pemahaman Tekstual', stim: STIM.kemaro,
+        q: 'Bagaimana cara Keluarga Adit dan Danu pergi ke Pulau Kemaro saat pertama kalinya?',
+        options: [
+          'Menyeberangi jembatan ponton dengan mobil.',
+          'Melewati jembatan ponton dengan berjalan kaki.',
+          'Menggunakan kapal dari bawah jembatan Musi.',
+          'Melewati jembatan Musi dengan berjalan kaki.'
+        ],
+        ans: 2,
+        exp: 'Dalam teks disebutkan: "Waktu itu, mereka naik kapal dari bawah jembatan Musi."'
+      },
+      {
+        id: 14, type: 'mcma', comp: 'Pemahaman Inferensial', stim: STIM.kemaro,
+        q: 'Apa peristiwa yang membuat Danu dan Adit berpikir bahwa bersyukur adalah hal yang penting di dalam hidup mereka?',
+        options: [
+          'Pertunjukan barongsai ditiadakan sehingga mereka memilih berkeliling pulau.',
+          'Keluarga Danu berjalan kaki melewati jembatan Ponton meskipun hujan turun.',
+          'Penerbangan lampion dihilangkan, mereka memilih makan makanan khas imlek.'
+        ],
+        ans: [0, 2],
+        exp: 'Karena hujan deras, barongsai dan penerbangan lampion dibatalkan. Namun mereka tetap bersyukur dengan berkeliling pulau dan mencoba makanan khas Imlek.'
+      },
+      {
+        id: 15, type: 'pg', comp: 'Evaluasi dan Apresiasi', stim: STIM.kemaro,
+        q: 'Berdasarkan cerita, apa yang akan kamu lakukan jika rencana berlibur ke pantai batal akibat hujan?',
+        options: [
+          'Berlapang dada dan memilih untuk menyusun rencana menyenangkan lain di rumah.',
+          'Merasa sedih sehingga memilih untuk melihat hujan dari jendela berharap hujan segera reda.',
+          'Bersikap biasa-biasa saja dan memilih untuk berdiam diri di rumah tanpa aktivitas apapun.',
+          'Memilih untuk melanjutkan tidur sembari berharap hujan bisa reda ketika sudah bangun nantinya.'
+        ],
+        ans: 0,
+        exp: 'Sikap yang mencerminkan amanat cerita adalah tetap bersyukur, berlapang dada, dan mencari alternatif kegiatan menyenangkan lain.'
+      },
+      {
+        id: 16, type: 'pg', comp: 'Pemahaman Inferensial', stim: STIM.kota,
+        q: 'Apa yang menjadi fokus utama dalam teks tersebut?',
+        options: [
+          'Manfaat menggunakan kendaraan tenaga listrik.',
+          'Pentingnya kota berkelanjutan untuk masa depan.',
+          'Fasilitas publik yang tersedia di kota berkelanjutan.',
+          'Cara pengolahan sampah di kota berkelanjutan.'
+        ],
+        ans: 1,
+        exp: 'Seluruh isi teks membahas upaya membangun dan ciri-ciri kota berkelanjutan agar sehat, nyaman, dan ramah lingkungan.'
+      },
+      {
+        id: 17, type: 'pg', comp: 'Pemahaman Inferensial', stim: STIM.kota,
+        q: 'Hasil apa yang diharapkan dari sistem pengolahan sampah yang baik?',
+        options: [
+          'Kota menjadi bersih.',
+          'Air menjadi melimpah.',
+          'Udara menjadi sejuk.',
+          'Waktu menjadi efisien.'
+        ],
+        ans: 0,
+        exp: 'Pengolahan dan daur ulang sampah yang baik diharapkan dapat membuat kota menjadi bersih, sehat, dan nyaman.'
+      },
+      {
+        id: 18, type: 'mcma', comp: 'Evaluasi dan Apresiasi', stim: STIM.kota,
+        q: 'Berdasarkan isi teks, mengapa ciri-ciri kota berkelanjutan belum nampak dalam gambar?',
+        options: [
+          'Tidak ada gambar ruang terbuka hijau seperti taman dan lapangan.',
+          'Tidak ada gambar alat transportasi ramah lingkungan bertenaga listrik.',
+          'Tidak ada gambar manusia yang sedang melakukan aktivitas di jalan.'
+        ],
+        ans: [0, 1],
+        exp: 'Teks menekankan ruang terbuka hijau (taman/lapangan) dan transportasi publik ramah lingkungan/mobil listrik yang belum terlihat pada ilustrasi.'
+      },
+      {
+        id: 19, type: 'pg', comp: 'Pemahaman Tekstual', stim: STIM.ruwatan,
+        q: 'Siapa yang memotong rambut Rara saat ruwatan?',
+        options: ['Ketua adat', 'Ibu Rara', 'Ayah Rara', 'Tukang cukur'],
+        ans: 0,
+        exp: 'Dalam teks tertulis: "Di sana Ketua adat akan memotong rambut gimbal Rara."'
+      },
+      {
+        id: 20, type: 'pg', comp: 'Pemahaman Inferensial', stim: STIM.ruwatan,
+        q: 'Bagaimana perasaan Rara setelah mendengar penjelasan Ayah?',
+        options: ['Lega.', 'Puas.', 'Ceria.', 'Ikhlas.'],
+        ans: 3,
+        exp: 'Rara sadar keadaan ekonomi orang tuanya, meminta maaf, dan ikhlas mengganti permintaannya dari HP menjadi buku cerita.'
+      },
+      {
+        id: 21, type: 'mcma', comp: 'Evaluasi dan Apresiasi', stim: STIM.ruwatan,
+        q: 'Sebelumnya kamu suka memaksa minta barang yang kamu inginkan kepada orang tua. Setelah membaca cerita tersebut, apa yang sebaiknya kamu lakukan jika suatu hari kamu ingin punya barang baru?',
+        options: [
+          'Bertanya kepada ayah dan ibu apakah punya uang atau tidak.',
+          'Meminta ayah dan ibu langsung membelikan barang itu.',
+          'Memikirkan apakah barang itu perlu atau tidak dimiliki saat ini.'
+        ],
+        ans: [0, 2],
+        exp: 'Kita sebaiknya memahami kondisi keuangan orang tua dan mempertimbangkan apakah barang tersebut benar-benar dibutuhkan saat ini.'
+      },
+      {
+        id: 22, type: 'pg', comp: 'Pemahaman Inferensial', stim: STIM.arul,
+        q: 'Dalam cerita tersebut, Erni mengatakan "bersakit-sakit dahulu, bersenang-senang kemudian". Apa maksud Erni saat mengatakan itu?',
+        options: [
+          'Menginformasikan kepada Arul bahwa ia harus lebih giat dan semangat lagi dalam belajar.',
+          'Memperjelas ucapan Erni bahwa Arul bisa mendapatkan nilai bagus kalau belajar bersama.',
+          'Menasihati Arul bahwa ia bisa mendapatkan nilai yang bagus kalau dia tidak sombong.',
+          'Memberitahukan kepada Arul bahwa ia harus mau belajar kalau ingin nilai ujiannya bagus lagi.'
+        ],
+        ans: 3,
+        exp: 'Peribahasa tersebut bermakna seseorang harus mau berusaha keras (belajar) terlebih dahulu agar bisa meraih hasil yang baik (nilai bagus).'
+      },
+      {
+        id: 23, type: 'pg', comp: 'Pemahaman Inferensial', stim: STIM.arul,
+        q: 'Bagaimana perubahan sikap Arul setelah menyadari nilainya jelek?',
+        options: [
+          'Arul menjadi lebih giat untuk belajar sendiri di rumah.',
+          'Arul berjanji belajar lebih giat kepada teman-temannya.',
+          'Arul akhirnya mau belajar bersama teman-temannya.',
+          'Arul merasa akan lebih mudah dalam ujian jika dia belajar.'
+        ],
+        ans: 2,
+        exp: 'Di akhir cerita, Reno mengajak "Ayo belajar bareng biar sama-sama tahu" dan Arul pun mengangguk tanda setuju.'
+      },
+      {
+        id: 24, type: 'kat', comp: 'Evaluasi dan Apresiasi', stim: STIM.arul,
+        q: 'Setelah membaca cerita tersebut, Riza merasa bahwa dirinya memiliki kesamaan dengan Arul yang sama-sama nilainya semakin memburuk. Apa yang bisa dilakukan Riza agar nilainya bisa bagus berdasarkan pengalaman cerita Arul?',
+        cols: ['Benar', 'Salah'],
+        rows: [
+          'Belajar kelompok bersama teman-teman agar ada yang mengajari materi sulit.',
+          'Meyakini kemampuan diri dan tetap menjalankan hobi bermain sepak bola di lapangan.',
+          'Bertanya ketika guru menjelaskan pelajaran agar lebih yakin menjawab pertanyaan saat ujian.'
+        ],
+        ans: [0, 1, 0],
+        exp: 'Belajar kelompok dan aktif bertanya saat pelajaran membantu memperbaiki nilai. Terus bermain bola tanpa belajar justru penyebab nilai menurun.'
+      },
+      {
+        id: 25, type: 'pg', comp: 'Pemahaman Inferensial', stim: STIM.yunus,
+        q: 'Bagaimana sikap Kamal setelah ia mendapat teguran dan dipaksa ikut melaut dengan Yunus?',
+        options: [
+          'Tersadar untuk rajin melaut setiap hari.',
+          'Bersemangat melaut bersama para warga.',
+          'Tergerak untuk serius memperbaiki kapal.',
+          'Berusaha keras membuktikan pada warga.'
+        ],
+        ans: 0,
+        exp: 'Teks menyatakan: "Sekarang Kamal sudah melaut setiap hari. Kamal bahkan melaut dengan perahunya sendiri."'
+      },
+      {
+        id: 26, type: 'kat', comp: 'Evaluasi dan Apresiasi', stim: STIM.yunus,
+        q: 'Simon: "Aku kagum dengan sikap Yunus yang tetap mau menemani Kamal."<br>Johan: "Iya, tapi Yunus terlalu sabar dengan perilaku Kamal. Itu menjengkelkan."<br>Maria: "Aku pun geregetan karena Kamal memang pantas ditegur dengan keras."<br><br>Pendapat siapa yang paling sesuai dengan bagian akhir cerita tersebut?',
+        cols: ['Sesuai', 'Tidak Sesuai'],
+        rows: [
+          'Johan karena Yunus memang terlalu baik hati pada Kamal dan tetangga.',
+          'Simon karena Yunus mau menemani Kamal sampai terbiasa melaut sendiri.',
+          'Maria karena Yunus menegur keras ketika perilaku Kamal sudah kelewatan.'
+        ],
+        ans: [1, 0, 0],
+        exp: 'Sikap Simon (Yunus menemani Kamal hingga terbiasa melaut sendiri) dan Maria (Yunus menegur keras saat Kamal terus bermalasan) sesuai dengan cerita.'
+      },
+      {
+        id: 27, type: 'pg', comp: 'Pemahaman Tekstual', stim: STIM.lianne,
+        q: 'Siapa yang sangat suka menggambar?',
+        options: ['Albert.', 'Giffari.', 'Lianne.', 'Amber.'],
+        ans: 2,
+        exp: 'Kalimat pembuka teks menyebutkan: "Halo! Namaku Lianne. Aku suka sekali menggambar."'
+      },
+      {
+        id: 28, type: 'pg', comp: 'Pemahaman Inferensial', stim: STIM.lianne,
+        q: 'Bagaimana sifat yang ditunjukkan Lianne pada cerita tersebut?',
+        options: [
+          'Rajin belajar, dibuktikan dengan ia yang berprestasi pada pelajaran matematika.',
+          'Gemar olah raga, dibuktikan dengan ia yang rajin berlatih olah raga basket.',
+          'Pantang menyerah, dibuktikan dengan ia yang terus giat mengasah bakatnya.',
+          'Lapang dada, dibuktikan dengan ia yang dapat menerima kekurangan dirinya.'
+        ],
+        ans: 2,
+        exp: 'Lianne tetap bersemangat dan pantang menyerah melatih bakat menggambarnya hingga akhirnya berhasil menjuarai lomba.'
+      },
+      {
+        id: 29, type: 'kat', comp: 'Evaluasi dan Apresiasi', stim: STIM.lianne,
+        q: 'Dinda selesai membaca cerita "Mama, Aku Bukan Dia". Dinda juga tidak suka dibanding-bandingkan dengan orang lain. Apa kemungkinan yang dirasakan oleh Dinda ketika Lianne selalu dibandingkan dengan teman-temannya oleh Mamanya?',
+        cols: ['Setuju', 'Tidak Setuju'],
+        rows: [
+          'Sedih, karena Lianne selalu tidak diakui keunikannya oleh mamanya.',
+          'Marah, karena teman-temannya selalu lebih unggul darinya.',
+          'Kecewa, karena ia tidak bisa menjadi dirinya sendiri di depan mamanya.'
+        ],
+        ans: [0, 1, 0],
+        exp: 'Dinda akan merasa sedih dan kecewa karena keunikan Lianne tidak diakui dan tidak bisa menjadi diri sendiri, bukan marah kepada teman-teman.'
+      },
+      {
+        id: 30, type: 'mcma', comp: 'Evaluasi dan Apresiasi', stim: STIM.lianne,
+        q: 'Pesan penting apa yang dapat dipelajari orang tua dan anak dari akhir cerita "Mama, Aku Bukan Dia"?',
+        options: [
+          'Setiap anak memiliki bakat dan kelebihan masing-masing.',
+          'Semua anak harus pintar matematika, basket, dan menyanyi sekaligus.',
+          'Mengasah bakat dengan tekun dapat menghasilkan prestasi.'
+        ],
+        ans: [0, 2],
+        exp: 'Akhir cerita menegaskan bahwa Mama sadar setiap anak memiliki kelebihan masing-masing, dan ketekunan Lianne mengasah bakatnya membuahkan kemenangan.'
+      }
+    ];
+
+    // =========================================================================
+    // STATE & LOGIKA APLIKASI
+    // =========================================================================
+    let student = {};
+    let currentIndex = 0;
+    let answers = Array(QUESTIONS.length).fill(null);
+    let raguFlags = Array(QUESTIONS.length).fill(false);
+    let totalSeconds = 60 * 60; // 60 menit
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+
+    const el = id => document.getElementById(id);
+
+    // LOGIN (Tanpa Token)
+    el('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      student = {
+        nama: el('nama').value.trim(),
+        tglLahir: el('tglLahir').value,
+        sekolah: el('sekolah').value.trim()
+      };
+      el('startScreen').classList.add('hidden');
+      el('examScreen').classList.remove('hidden');
+      el('timerBox').style.display = 'flex';
+      buildPalette();
+      renderQuestion(0);
+      startTimer();
+    });
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        totalSeconds--;
+        elapsedSeconds++;
+        const m = Math.floor(totalSeconds / 60);
+        const s = totalSeconds % 60;
+        el('timerDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        if (totalSeconds <= 300) el('timerBox').classList.add('urgent');
+        if (totalSeconds <= 0) finishExam(true);
+      }, 1000);
+    }
+
+    function buildPalette() {
+      const grid = el('paletteGrid');
+      grid.innerHTML = '';
+      QUESTIONS.forEach((_, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'p-btn';
+        b.textContent = idx + 1;
+        b.onclick = () => renderQuestion(idx);
+        grid.appendChild(b);
+      });
+      updatePalette();
+    }
+
+    function isAnswered(idx) {
+      const a = answers[idx];
+      if (a === null) return false;
+      if (Array.isArray(a)) {
+        if (QUESTIONS[idx].type === 'mcma') return a.length > 0;
+        if (QUESTIONS[idx].type === 'kat') return a.filter(v => v !== null).length === QUESTIONS[idx].rows.length;
+      }
+      return true;
+    }
+
+    function updatePalette() {
+      const btns = el('paletteGrid').children;
+      for (let i = 0; i < btns.length; i++) {
+        btns[i].className = 'p-btn';
+        if (raguFlags[i]) btns[i].classList.add('ragu');
+        else if (isAnswered(i)) btns[i].classList.add('answered');
+        if (i === currentIndex) btns[i].classList.add('current');
+      }
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      const item = QUESTIONS[idx];
+      el('qNumber').textContent = `Soal ${idx + 1} / ${QUESTIONS.length}`;
+      el('qComp').textContent = item.comp;
+      el('qType').textContent =
+        item.type === 'pg' ? 'Pilihan Ganda' :
+        item.type === 'mcma' ? 'PG Kompleks - MCMA' : 'PG Kompleks - Kategori';
+
+      el('stimulusBox').innerHTML = item.stim;
+      el('questionText').innerHTML = item.q;
+      el('questionHint').textContent =
+        item.type === 'pg' ? 'Pilih satu jawaban yang paling tepat.' :
+        item.type === 'mcma' ? 'Klik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.' :
+        `Klik pada pilihan ${item.cols[0]} atau ${item.cols[1]} untuk setiap pernyataan!`;
+
+      const area = el('answerArea');
+      area.innerHTML = '';
+
+      if (item.type === 'pg') {
+        const list = document.createElement('div');
+        list.className = 'option-list';
+        item.options.forEach((opt, i) => {
+          const lbl = document.createElement('label');
+          lbl.className = 'option-item' + (answers[idx] === i ? ' selected' : '');
+          lbl.innerHTML = `<input type="radio" name="q_${idx}" ${answers[idx] === i ? 'checked' : ''}><span class="option-label">${opt}</span>`;
+          lbl.querySelector('input').onchange = () => {
+            answers[idx] = i;
+            renderQuestion(idx);
+          };
+          list.appendChild(lbl);
+        });
+        area.appendChild(list);
+      } else if (item.type === 'mcma') {
+        if (!Array.isArray(answers[idx])) answers[idx] = [];
+        const list = document.createElement('div');
+        list.className = 'option-list';
+        item.options.forEach((opt, i) => {
+          const checked = answers[idx].includes(i);
+          const lbl = document.createElement('label');
+          lbl.className = 'option-item' + (checked ? ' selected' : '');
+          lbl.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''}><span class="option-label">${opt}</span>`;
+          lbl.querySelector('input').onchange = e => {
+            if (e.target.checked) {
+              if (!answers[idx].includes(i)) answers[idx].push(i);
+            } else {
+              answers[idx] = answers[idx].filter(v => v !== i);
+            }
+            answers[idx].sort((a,b) => a-b);
+            renderQuestion(idx);
+          };
+          list.appendChild(lbl);
+        });
+        area.appendChild(list);
+      } else if (item.type === 'kat') {
+        if (!Array.isArray(answers[idx])) answers[idx] = Array(item.rows.length).fill(null);
+        let rowsHtml = '';
+        item.rows.forEach((rowText, r) => {
+          rowsHtml += `
+            <tr>
+              <td>${rowText}</td>
+              <td class="center"><input type="radio" name="kat_${idx}_${r}" value="0" ${answers[idx][r] === 0 ? 'checked' : ''} onchange="setKat(${idx},${r},0)"></td>
+              <td class="center"><input type="radio" name="kat_${idx}_${r}" value="1" ${answers[idx][r] === 1 ? 'checked' : ''} onchange="setKat(${idx},${r},1)"></td>
+            </tr>`;
+        });
+        area.innerHTML = `
+          <table class="cat-table">
+            <thead><tr><th>Pernyataan</th><th>${item.cols[0]}</th><th>${item.cols[1]}</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>`;
+      }
+
+      el('prevBtn').disabled = idx === 0;
+      el('nextBtn').textContent = idx === QUESTIONS.length - 1 ? 'Selesai →' : 'Selanjutnya →';
+      el('raguBtn').textContent = raguFlags[idx] ? '✓ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+      updatePalette();
+    }
+
+    window.setKat = (qIdx, rIdx, val) => {
+      if (!Array.isArray(answers[qIdx])) answers[qIdx] = Array(QUESTIONS[qIdx].rows.length).fill(null);
+      answers[qIdx][rIdx] = val;
+      updatePalette();
+    };
+
+    el('prevBtn').onclick = () => { if (currentIndex > 0) renderQuestion(currentIndex - 1); };
+    el('nextBtn').onclick = () => {
+      if (currentIndex < QUESTIONS.length - 1) renderQuestion(currentIndex + 1);
+      else finishExam(false);
+    };
+    el('raguBtn').onclick = () => {
+      raguFlags[currentIndex] = !raguFlags[currentIndex];
+      renderQuestion(currentIndex);
+    };
+    el('finishBtn').onclick = () => finishExam(false);
+
+    function evaluateAnswer(item, userAns) {
+      if (item.type === 'pg') return userAns === item.ans;
+      if (item.type === 'mcma') {
+        if (!Array.isArray(userAns)) return false;
+        const a = [...userAns].sort().join(',');
+        const b = [...item.ans].sort().join(',');
+        return a === b;
+      }
+      if (item.type === 'kat') {
+        if (!Array.isArray(userAns)) return false;
+        return item.ans.every((val, i) => userAns[i] === val);
+      }
+      return false;
+    }
+
+    function finishExam(auto = false) {
+      const unanswered = QUESTIONS.filter((_, i) => !isAnswered(i)).length;
+      if (!auto) {
+        const msg = unanswered > 0
+          ? `Masih ada ${unanswered} soal yang belum lengkap dijawab. Yakin ingin mengakhiri ujian dan melihat skor?`
+          : 'Yakin ingin mengakhiri ujian dan melihat skor beserta pembahasan?';
+        if (!confirm(msg)) return;
+      }
+      clearInterval(timerInterval);
+      el('examScreen').classList.add('hidden');
+      el('timerBox').style.display = 'none';
+      el('resultScreen').classList.remove('hidden');
+
+      let benar = 0;
+      const reviewList = el('reviewList');
+      reviewList.innerHTML = '';
+
+      QUESTIONS.forEach((item, idx) => {
+        const ok = evaluateAnswer(item, answers[idx]);
+        if (ok) benar++;
+
+        let kunciText = '';
+        if (item.type === 'pg') {
+          kunciText = item.id === 1
+            ? `Pilihan ${String.fromCharCode(65 + item.ans)} (Dekat Pantai Congot | Jembatan Api-Api | Udang)`
+            : `${String.fromCharCode(65 + item.ans)}. ${item.options[item.ans]}`;
+        } else if (item.type === 'mcma') {
+          kunciText = item.ans.map(i => `• ${item.options[i]}`).join('<br>');
+        } else {
+          kunciText = item.rows.map((r, i) => `• ${r} → <strong>${item.cols[item.ans[i]]}</strong>`).join('<br>');
+        }
+
+        const card = document.createElement('div');
+        card.className = `review-card ${ok ? 'correct' : 'wrong'}`;
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <strong>Soal ${idx + 1} (${item.type === 'pg' ? 'Pilihan Ganda' : item.type === 'mcma' ? 'MCMA' : 'Kategori'})</strong>
+            <span class="status-pill ${ok ? 'ok' : 'no'}">${ok ? '✓ Benar' : '✗ Salah / Tidak Lengkap'}</span>
+          </div>
+          <div style="margin-bottom:10px; font-weight:600; line-height:1.5;">${item.q}</div>
+          <div class="pembahasan-box">
+            <strong>Kunci Jawaban:</strong><br>${kunciText}<br><br>
+            <strong>Pembahasan:</strong> ${item.exp}
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+
+      const score = Math.round((benar / QUESTIONS.length) * 100);
+      el('finalScore').textContent = score;
+      el('statBenar').textContent = benar;
+      el('statSalah').textContent = QUESTIONS.length - benar;
+      const em = Math.floor(elapsedSeconds / 60);
+      const es = elapsedSeconds % 60;
+      el('statWaktu').textContent = `${String(em).padStart(2,'0')}:${String(es).padStart(2,'0')}`;
+
+      const predikat = score >= 85 ? 'Sangat Baik' : score >= 70 ? 'Baik' : score >= 55 ? 'Cukup' : 'Perlu Bimbingan';
+      const waktuTerpakai = `${String(em).padStart(2,'0')}:${String(es).padStart(2,'0')}`;
+
+      el('studentSummary').innerHTML = `
+        <div><strong>Nama Lengkap:</strong><br>${student.nama}</div>
+        <div><strong>Tanggal Lahir:</strong><br>${student.tglLahir}</div>
+        <div><strong>Asal Sekolah:</strong><br>${student.sekolah}</div>
+        <div><strong>Predikat:</strong><br>${predikat}</div>
+      `;
+
+      // === KIRIM HASIL KE GOOGLE SHEETS ===
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxVnC_5RWU3xCBEduj4LJPzZxzCANeR78AClpwjbjIrPYkUe5X26jZttQ6AQDtEwZda2g/exec';
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          nama: student.nama,
+          tglLahir: student.tglLahir,
+          sekolah: student.sekolah,
+          skor: score,
+          benar: benar,
+          salah: QUESTIONS.length - benar,
+          waktu: waktuTerpakai,
+          predikat: predikat
+        })
+      }).then(() => {
+        console.log('Data berhasil dikirim ke Google Sheets');
+      }).catch(err => {
+        console.error('Gagal mengirim data:', err);
+      });
+      // === SELESAI KIRIM KE GOOGLE SHEETS ===
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
